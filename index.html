@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight 11 Unit 6C: Interactive Learning Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --purple: #8b5cf6;
+            --cyan: #06b6d4;
+            --dark: #1e293b;
+            --light: #ffffff;
+            --bg: #f0f9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ec4899 100%);
+            padding: 40px 20px 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.5rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255,255,255,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: -30px auto 30px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            background: white;
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border: 3px solid transparent;
+            padding: 15px 10px;
+            border-radius: 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 2px solid #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--warning));
+        }
+
+        .card-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-title .emoji {
+            font-size: 2.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), #f97316);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: auto;
+        }
+
+        .theory-block {
+            background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 6px solid var(--primary);
+        }
+
+        .theory-block h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .theory-block p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .formula-box {
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .formula-box .highlight {
+            color: var(--secondary);
+            background: #fef2f2;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .formula-box .highlight-green {
+            color: var(--success);
+            background: #f0fdf4;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .example-box {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 12px 0;
+            border: 2px solid #e2e8f0;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .example-box .icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .example-box .text {
+            flex: 1;
+        }
+
+        .example-box .text strong {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+        }
+
+        .theory-image {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border-radius: 20px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .quiz-option {
+            background: #f8fafc;
+            border: 3px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            background: #e0f2fe;
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border-color: var(--success);
+            color: #166534;
+        }
+
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .quiz-option .option-letter {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .word-input {
+            border: none;
+            border-bottom: 4px solid var(--secondary);
+            background: transparent;
+            font-size: 1.4rem;
+            width: 160px;
+            text-align: center;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            color: var(--secondary);
+            outline: none;
+            padding: 5px;
+        }
+
+        .word-input:focus {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            background: #f0f9ff;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 6px 0 var(--primary-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 var(--primary-dark);
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--primary-dark);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            box-shadow: 0 6px 0 #059669;
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 9px 0 #059669;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            box-shadow: 0 6px 0 #d97706;
+        }
+
+        .btn-warning:hover {
+            box-shadow: 0 9px 0 #d97706;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #166534;
+            border: 2px solid #86efac;
+        }
+
+        .feedback.wrong {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+            border: 2px solid #fca5a5;
+        }
+
+        .drop-zone {
+            border: 3px dashed #cbd5e1;
+            border-radius: 16px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            margin-bottom: 12px;
+            padding: 15px;
+            transition: all 0.3s;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .drop-zone.drag-over {
+            background: #e0f2fe;
+            border-color: var(--primary);
+            border-style: solid;
+        }
+
+        .draggable {
+            background: white;
+            border: 3px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: grab;
+            font-weight: 900;
+            font-size: 1.1rem;
+            margin: 4px;
+            display: inline-block;
+            box-shadow: 0 4px 0 var(--primary);
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .match-item {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .match-item:hover {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+
+        .match-item.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .match-item.matched {
+            border-color: var(--success);
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .match-item.wrong-match {
+            border-color: var(--danger);
+            background: #fee2e2;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .vpr-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-top: 20px;
+        }
+
+        .vpr-table th {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+
+        .vpr-table th:first-child { border-radius: 14px 0 0 14px; }
+        .vpr-table th:last-child { border-radius: 0 14px 14px 0; }
+
+        .vpr-table td {
+            padding: 16px;
+            background: #f8fafc;
+            border-top: 2px solid #f1f5f9;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .vpr-table td:first-child {
+            border-left: 2px solid #f1f5f9;
+            border-radius: 14px 0 0 14px;
+        }
+
+        .vpr-table td:last-child {
+            border-right: 2px solid #f1f5f9;
+            border-radius: 0 14px 14px 0;
+        }
+
+        .vpr-input {
+            width: 100%;
+            padding: 12px;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+        }
+
+        .vpr-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+            outline: none;
+        }
+
+        .homework-level {
+            border-left: 8px solid;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 0 20px 20px 0;
+        }
+
+        .lvl-easy { border-color: var(--success); background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+        .lvl-med { border-color: var(--primary); background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+        .lvl-hard { border-color: var(--danger); background: linear-gradient(135deg, #fef2f2, #fee2e2); }
+
+        .homework-content {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #cbd5e1;
+        }
+
+        .homework-content.show {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: underline;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .score-display {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .flip-card {
+            aspect-ratio: 1;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .flip-card-back {
+            background: white;
+            border: 3px solid var(--primary);
+            color: var(--dark);
+            transform: rotateY(180deg);
+        }
+
+        .flip-card.matched .flip-card-back {
+            background: #dcfce7;
+            border-color: var(--success);
+        }
+
+        .sentence-builder {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 60px;
+            margin-bottom: 15px;
+            border: 3px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .word-chip {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            box-shadow: 0 3px 0 var(--primary);
+        }
+
+        .word-chip:hover { background: var(--primary); color: white; }
+        .word-chip.used { opacity: 0.4; pointer-events: none; }
+
+        .scramble-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .scramble-word {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px solid #f59e0b;
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #d97706;
+        }
+
+        .scramble-word:hover { transform: translateY(-3px); }
+        .scramble-word.selected {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            color: white;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .scramble-answer {
+            background: white;
+            border: 3px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 15px;
+            min-height: 55px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .scramble-answer .word-tag {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .progress-container {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 14px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b;
+            border-radius: 16px;
+            padding: 18px;
+            margin: 15px 0;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .hint-box .hint-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.15rem;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .comparison-table td {
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .comparison-table tr:nth-child(even) td { background: #f8fafc; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .nav-grid { grid-template-columns: repeat(3, 1fr); }
+            .card { padding: 20px; }
+            .card-title { font-size: 1.5rem; }
+            .theory-block { padding: 20px; }
+            .theory-block h3 { font-size: 1.4rem; }
+            .theory-block p { font-size: 1.1rem; }
+            .formula-box { font-size: 1.2rem; }
+            .match-grid { grid-template-columns: 1fr; }
+            .flip-grid { grid-template-columns: repeat(3, 1fr); }
+            .score-display {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1rem;
+                padding: 10px 18px;
+            }
+            .theory-image { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="score-display">
+    <span>⭐</span>
+    <span id="totalScore">0</span> очков
+</div>
+
+<header class="hero">
+    <div class="hero-content">
+        <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/188ac5c50-5037-4b00-8ca9-cd2f43848840.png" alt="Grammar Learning" class="hero-img">
+        <div class="hero-badge">Английский язык • 11 класс</div>
+        <h1>Spotlight 11 Unit 6C</h1>
+        <p>Conditionals, Wishes, Word Formation и многое другое — интерактивный урок с играми!</p>
+    </div>
+</header>
+
+<div class="nav-container">
+    <div class="nav-grid">
+        <button class="nav-btn active" onclick="showSection('theory')"><span class="nav-icon">📖</span>Теория</button>
+        <button class="nav-btn" onclick="showSection('conditionals')"><span class="nav-icon">🔹</span>Conditionals</button>
+        <button class="nav-btn" onclick="showSection('wishes')"><span class="nav-icon">🌟</span>Wishes</button>
+        <button class="nav-btn" onclick="showSection('prefixes')"><span class="nav-icon">🧩</span>Prefixes</button>
+        <button class="nav-btn" onclick="showSection('phrasal')"><span class="nav-icon">🔄</span>Phrasal Verbs</button>
+        <button class="nav-btn" onclick="showSection('prepositions')"><span class="nav-icon">🔗</span>Prepositions</button>
+        <button class="nav-btn" onclick="showSection('confused')"><span class="nav-icon">🤔</span>Confused</button>
+        <button class="nav-btn" onclick="showSection('games')"><span class="nav-icon">🎮</span>Игры</button>
+        <button class="nav-btn" onclick="showSection('vpr')"><span class="nav-icon">📝</span>ВПР</button>
+        <button class="nav-btn" onclick="showSection('homework')"><span class="nav-icon">📋</span>Д/З</button>
+    </div>
+</div>
+
+<div class="main-container">
+
+    <!-- THEORY -->
+    <div id="theory" class="section active">
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span>
+                Теория: Conditionals & Wishes
+                <span class="badge">Unit 6C</span>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/188ac5c50-5037-4b00-8ca9-cd2f43848840.png" alt="Grammar Learning" class="theory-image">
+
+            <div class="theory-block">
+                <h3>🔹 Что такое Conditionals (Условные предложения)?</h3>
+                <p>Conditionals — это предложения, которые описывают <strong>условие</strong> и его <strong>результат</strong>. Проще говоря: <em>"Если произойдёт А, то случится Б"</em>.</p>
+                <p>В английском языке есть <strong>три основных типа</strong> условных предложений. Каждый тип используется для разных ситуаций.</p>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1ee66aea9-e00c-48a8-905d-271532aeb86d.png" alt="Three Conditionals" class="theory-image">
+
+            <div class="theory-block" style="border-left-color: var(--success);">
+                <h3>🟢 Type 1 — Реальное будущее (Real Future)</h3>
+                <p>Используем, когда ситуация <strong>реально может произойти</strong> в будущем. Это <em>вероятная ситуация</em>.</p>
+                <div class="formula-box">
+                    <span class="highlight">If</span> + Present Simple, <span class="highlight-green">will</span> + V1
+                </div>
+                <div class="example-box">
+                    <span class="icon">💊</span>
+                    <div class="text">
+                        <strong>If you get enough vitamins, you will stay healthy.</strong><br>
+                        Если ты будешь получать достаточно витаминов, ты останешься здоровым.
+                        <br><em style="color: #64748b;">→ Реально! Это может случиться.</em>
+                    </div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🌧️</span>
+                    <div class="text">
+                        <strong>If it rains tomorrow, I will take an umbrella.</strong><br>
+                        Если завтра пойдёт дождь, я возьму зонт.
+                    </div>
+                </div>
+                <div class="hint-box">
+                    <span class="hint-icon">💡</span>
+                    <div><strong>Запомни:</strong> В части с <em>if</em> мы <strong>не ставим will</strong>! Только Present Simple после if.</div>
+                </div>
+            </div>
+
+            <div class="theory-block" style="border-left-color: var(--warning);">
+                <h3>🟡 Type 2 — Нереальное настоящее (Unreal Present)</h3>
+                <p>Используем, когда ситуация <strong>нереальна сейчас</strong> или <strong>маловероятна</strong>. Это воображаемая ситуация.</p>
+                <div class="formula-box">
+                    <span class="highlight">If</span> + Past Simple, <span class="highlight-green">would</span> + V1
+                </div>
+                <div class="example-box">
+                    <span class="icon">⚖️</span>
+                    <div class="text">
+                        <strong>If I were underweight, I would eat more carbohydrates.</strong><br>
+                        Если бы я был слишком худым, я бы ел больше углеводов.
+                        <br><em style="color: #64748b;">→ Но я не худой! Это воображение.</em>
+                    </div>
+                </div>
+                <div class="example-box">
+                    <span class="icon"></span>
+                    <div class="text">
+                        <strong>If I were you, I would see a dietician.</strong><br>
+                        Если бы я был на твоём месте, я бы пошёл к диетологу.
+                        <br><em style="color: #64748b;">→ Это совет! Классическая конструкция.</em>
+                    </div>
+                </div>
+                <div class="hint-box">
+                    <span class="hint-icon">💡</span>
+                    <div><strong>Важно:</strong> С местоимением <em>I</em> мы говорим <strong>"If I were"</strong>, а не "If I was"!</div>
+                </div>
+            </div>
+
+            <div class="theory-block" style="border-left-color: var(--danger);">
+                <h3>🔴 Type 3 — Нереальное прошлое (Unreal Past)</h3>
+                <p>Используем, когда ситуация <strong>уже произошла в прошлом</strong> и её <strong>невозможно изменить</strong>.</p>
+                <div class="formula-box">
+                    <span class="highlight">If</span> + Past Perfect, <span class="highlight-green">would have</span> + V3
+                </div>
+                <div class="example-box">
+                    <span class="icon">👩‍</span>
+                    <div class="text">
+                        <strong>If she hadn't had to work late, she would have cooked dinner.</strong><br>
+                        Если бы ей не пришлось работать допоздна, она бы приготовила ужин.
+                    </div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🚂</span>
+                    <div class="text">
+                        <strong>If they had set out earlier, they wouldn't have missed the train.</strong><br>
+                        Если бы они вышли раньше, они бы не пропустили поезд.
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-block" style="border-left-color: var(--cyan);">
+                <h3>📊 Сводная таблица Conditionals</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr><th>Тип</th><th>Если... (if)</th><th>...то (result)</th><th>Когда используем</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--success);">Type 1</strong></td>
+                            <td>If + <strong>Present Simple</strong></td>
+                            <td><strong>will</strong> + V1</td>
+                            <td>Реальное будущее ✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--warning);">Type 2</strong></td>
+                            <td>If + <strong>Past Simple</strong></td>
+                            <td><strong>would</strong> + V1</td>
+                            <td>Нереальное сейчас 🤔</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--danger);">Type 3</strong></td>
+                            <td>If + <strong>Past Perfect</strong></td>
+                            <td><strong>would have</strong> + V3</td>
+                            <td>Нереальное прошлое 😔</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1ffbc0a18-7158-4fcf-b9a9-44864cec78ef.png" alt="Wishes" class="theory-image">
+
+            <div class="theory-block" style="border-left-color: var(--secondary);">
+                <h3>🌟 Wishes (Желания и сожаления)</h3>
+                <p>Мы используем <strong>"I wish"</strong> и <strong>"If only"</strong>, чтобы выразить сожаление о том, что ситуация <strong>не такая, как нам хотелось бы</strong>.</p>
+            </div>
+
+            <div class="theory-block" style="border-left-color: #f472b6;">
+                <h3>🔸 Wish + Past Simple — Жалеем о настоящем</h3>
+                <p>Хотим, чтобы ситуация <strong>сейчас</strong> была другой, но она <strong>не такая</strong>.</p>
+                <div class="formula-box">I wish / If only + <span class="highlight">Past Simple</span></div>
+                <div class="example-box">
+                    <span class="icon">🗣️</span>
+                    <div class="text">
+                        <strong>I wish I could speak Spanish.</strong> (but I can't)<br>
+                        Жаль, что я не умею говорить по-испански.
+                    </div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">💰</span>
+                    <div class="text">
+                        <strong>I wish I had enough money.</strong> (but I haven't)<br>
+                        Жаль, что у меня недостаточно денег.
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-block" style="border-left-color: #f87171;">
+                <h3>🔸 Wish + Past Perfect — Сожалеем о прошлом</h3>
+                <p>Жалеем о том, что <strong>уже произошло</strong> (или не произошло) в прошлом.</p>
+                <div class="formula-box">I wish / If only + <span class="highlight">Past Perfect (had + V3)</span></div>
+                <div class="example-box">
+                    <span class="icon">⚠️</span>
+                    <div class="text">
+                        <strong>If only you had been more careful!</strong> (but you weren't)<br>
+                        Если бы только ты был более осторожен!
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-block" style="border-left-color: #c084fc;">
+                <h3>🔸 Wish + Would — Раздражение / желание изменений</h3>
+                <p>Используем, когда хотим, чтобы <strong>кто-то изменил своё поведение</strong>.</p>
+                <div class="formula-box">I wish + <span class="highlight">would + V1</span></div>
+                <div class="example-box">
+                    <span class="icon">🤥</span>
+                    <div class="text">
+                        <strong>I wish he would stop lying.</strong> (but I don't think he will)<br>
+                        Хотел бы, чтобы он перестал врать.
+                    </div>
+                </div>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1bc333c0e-5510-43e8-a448-07d3c4b2bf71.png" alt="Prefixes" class="theory-image">
+
+            <div class="theory-block" style="border-left-color: #34d399;">
+                <h3>🧩 Word Formation: Prefixes (Приставки)</h3>
+                <p>Приставка — это часть слова, которая добавляется <strong>в начало</strong> слова и изменяет его значение.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Приставка</th><th>Значение</th><th>Пример</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>re-</strong></td><td>снова (= again)</td><td>write → <strong>rewrite</strong></td></tr>
+                        <tr><td><strong>super-</strong></td><td>большой (= big/more)</td><td>hero → <strong>superhero</strong></td></tr>
+                        <tr><td><strong>multi-</strong></td><td>много (= many)</td><td>national → <strong>multinational</strong></td></tr>
+                        <tr><td><strong>over-</strong></td><td>слишком много (= too much)</td><td>react → <strong>overreact</strong></td></tr>
+                        <tr><td><strong>under-</strong></td><td>слишком мало (= too little)</td><td>estimate → <strong>underestimate</strong></td></tr>
+                        <tr><td><strong>semi-</strong></td><td>наполовину (= half)</td><td>detached → <strong>semi-detached</strong></td></tr>
+                        <tr><td><strong>pre-</strong></td><td>до / заранее (= before)</td><td>heat → <strong>preheat</strong></td></tr>
+                        <tr><td><strong>co-</strong></td><td>вместе (= together)</td><td>operate → <strong>co-operate</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/16a80dd6f-0637-4197-af8f-0ae7aa4c8adc.png" alt="Phrasal Verbs" class="theory-image">
+
+            <div class="theory-block" style="border-left-color: #f97316;">
+                <h3>🔄 Phrasal Verbs with GIVE</h3>
+                <div class="example-box">
+                    <span class="icon">📚</span>
+                    <div class="text"><strong>give back</strong> — вернуть<br><em>He gave back all his books.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">👃</span>
+                    <div class="text"><strong>give off</strong> — выделять (запах)<br><em>The eggs give off a terrible smell.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🚭</span>
+                    <div class="text"><strong>give up</strong> — бросить<br><em>She's decided to give up smoking!</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🎁</span>
+                    <div class="text"><strong>give away</strong> — раздавать бесплатно<br><em>Did you give away that book?</em></div>
+                </div>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1f8ab44d3-ce61-41c8-87bc-54c17f4c6ef2.png" alt="Prepositions" class="theory-image">
+
+            <div class="theory-block" style="border-left-color: #06b6d4;">
+                <h3>🔗 Dependent Prepositions</h3>
+                <p>Некоторые глаголы требуют <strong>определённый предлог</strong>.</p>
+                <div class="example-box">
+                    <span class="icon">⚡</span>
+                    <div class="text"><strong>result in</strong> — приводить к<br><em>Eating junk food can result in health problems.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">😣</span>
+                    <div class="text"><strong>suffer from</strong> — страдать от<br><em>She suffers from bad headaches.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🏥</span>
+                    <div class="text"><strong>recover from</strong> — восстанавливаться после<br><em>He's recovering from his operation.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">💪</span>
+                    <div class="text"><strong>cope with</strong> — справляться с<br><em>Mike finds it hard to cope with pressure.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🚫</span>
+                    <div class="text"><strong>advise against</strong> — советовать против<br><em>He advised me against eating sugar.</em></div>
+                </div>
+            </div>
+
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/14d9ac9f8-9769-4dcf-8233-334bdb4331f6.png" alt="Confused Words" class="theory-image">
+
+            <div class="theory-block" style="border-left-color: #8b5cf6;">
+                <h3>🤔 Words Often Confused</h3>
+                <div class="example-box">
+                    <span class="icon">😣</span>
+                    <div class="text"><strong>ache</strong> — ноющая боль vs <strong>burn</strong> — жжение<br><em>He had terrible stomach <strong>ache</strong>.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">💊</span>
+                    <div class="text"><strong>prescription</strong> — рецепт врача vs <strong>recipe</strong> — кулинарный рецепт<br><em>The doctor gave a <strong>prescription</strong>.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🥚</span>
+                    <div class="text"><strong>rotten</strong> — гнилой vs <strong>sour</strong> — кислый<br><em>Smell of <strong>rotten</strong> eggs!</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🏥</span>
+                    <div class="text"><strong>treated</strong> — лечили (процесс) vs <strong>cured</strong> — вылечили (результат)<br><em>He was <strong>treated</strong> for injuries.</em></div>
+                </div>
+                <div class="example-box">
+                    <span class="icon">🥛</span>
+                    <div class="text"><strong>cure</strong> — вылечить болезнь vs <strong>heal</strong> — заживить рану<br><em>Help <strong>cure</strong> insomnia.</em></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONDITIONALS -->
+    <div id="conditionals" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🎯</span>Game 1: Типы Conditionals<span class="badge">Drag & Drop</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Перетащи предложения в правильную колонку!</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
+                <div class="drop-zone" id="zone-type1" ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="type1"><span style="color: #94a3b8; font-size: 1.1rem;">Type 1 🟢</span></div>
+                <div class="drop-zone" id="zone-type2" ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="type2"><span style="color: #94a3b8; font-size: 1.1rem;">Type 2 🟡</span></div>
+                <div class="drop-zone" id="zone-type3" ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="type3"><span style="color: #94a3b8; font-size: 1.1rem;">Type 3 🔴</span></div>
+            </div>
+            <div id="conditional-drag-items" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <div class="draggable" draggable="true" ondragstart="drag(event)" id="cond1" data-id="type1">If you get enough vitamins, you will stay healthy.</div>
+                <div class="draggable" draggable="true" ondragstart="drag(event)" id="cond2" data-id="type2">If I were underweight, I would eat more carbohydrates.</div>
+                <div class="draggable" draggable="true" ondragstart="drag(event)" id="cond3" data-id="type3">If she hadn't worked late, she would have cooked dinner.</div>
+                <div class="draggable" draggable="true" ondragstart="drag(event)" id="cond4" data-id="type1">If it rains, I will stay at home.</div>
+                <div class="draggable" draggable="true" ondragstart="drag(event)" id="cond5" data-id="type2">If I had a million dollars, I would travel the world.</div>
+                <div class="draggable" draggable="true" ondragstart="drag(event)" id="cond6" data-id="type3">If they had studied harder, they would have passed.</div>
+            </div>
+            <button class="btn" onclick="checkConditionalDrag()" style="margin-top: 20px;">✅ Проверить</button>
+            <div id="conditional-dd-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">🩺</span>Game 2: Doctor's Advice<span class="badge">Выбери ответ</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Подбери правильный совет с <strong>"If I were you..."</strong></p>
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/102fd4d37-995f-4ea1-9cf5-8329c2a274a5.png" alt="Doctor" class="theory-image" style="max-width: 450px;">
+            <div style="margin-bottom: 25px;">
+                <h3 style="font-size: 1.4rem; color: var(--danger); margin-bottom: 10px;">😫 "I'm feeling really tired."</h3>
+                <div class="quiz-option" onclick="checkAdviceQ(this, 'q1', true)"><span class="option-letter">A</span>If I were you, I'd take a nap.</div>
+                <div class="quiz-option" onclick="checkAdviceQ(this, 'q1', false)"><span class="option-letter">B</span>If I were you, I'd drink more coffee.</div>
+            </div>
+            <div style="margin-bottom: 25px;">
+                <h3 style="font-size: 1.4rem; color: var(--warning); margin-bottom: 10px;">😣 "I've got terribly itchy skin."</h3>
+                <div class="quiz-option" onclick="checkAdviceQ(this, 'q2', true)"><span class="option-letter">A</span>If I were you, I'd see a dermatologist.</div>
+                <div class="quiz-option" onclick="checkAdviceQ(this, 'q2', false)"><span class="option-letter">B</span>If I were you, I'd eat more chocolate.</div>
+            </div>
+            <div id="advice-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">🏗️</span>Game 3: Sentence Builder<span class="badge">Составь предложение</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Нажимай на слова в правильном порядке!</p>
+            <h3 style="font-size: 1.3rem; margin-bottom: 10px;">📝 Задание: Type 1</h3>
+            <div class="sentence-builder" id="sentence-target"></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+                <div class="word-chip" onclick="addWord(this)">If</div>
+                <div class="word-chip" onclick="addWord(this)">you</div>
+                <div class="word-chip" onclick="addWord(this)">heat</div>
+                <div class="word-chip" onclick="addWord(this)">water</div>
+                <div class="word-chip" onclick="addWord(this)">,</div>
+                <div class="word-chip" onclick="addWord(this)">it</div>
+                <div class="word-chip" onclick="addWord(this)">will</div>
+                <div class="word-chip" onclick="addWord(this)">boil</div>
+                <div class="word-chip" onclick="addWord(this)">.</div>
+            </div>
+            <button class="btn btn-success" onclick="checkSentence('type1')">✅ Проверить</button>
+            <button class="btn btn-warning" onclick="resetSentence()" style="margin-left: 10px;">🔄 Сброс</button>
+            <div id="sentence1-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- WISHES -->
+    <div id="wishes" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🌟</span>Game 4: The Wish Machine<span class="badge">Заполни пропуски</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Заполни пропуски правильной формой глагола.</p>
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1ffbc0a18-7158-4fcf-b9a9-44864cec78ef.png" alt="Wishes" class="theory-image" style="max-width: 450px;">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="background: #f0fdf4; padding: 20px; border-radius: 16px; border-left: 5px solid var(--success);">
+                    <h3 style="font-size: 1.3rem; color: var(--success); margin-bottom: 10px;">🟢 Wish + Past Simple (Настоящее)</h3>
+                    <p style="font-size: 1.2rem;">1. I wish I <input type="text" class="word-input" id="wish1" placeholder="..."> (have) enough money.</p>
+                </div>
+                <div style="background: #fef3c7; padding: 20px; border-radius: 16px; border-left: 5px solid var(--warning);">
+                    <h3 style="font-size: 1.3rem; color: var(--warning); margin-bottom: 10px;">🟡 Wish + Past Perfect (Прошлое)</h3>
+                    <p style="font-size: 1.2rem;">2. I wish you <input type="text" class="word-input" id="wish2" placeholder="..."> (be) more careful!</p>
+                </div>
+                <div style="background: #fce7f3; padding: 20px; border-radius: 16px; border-left: 5px solid var(--secondary);">
+                    <h3 style="font-size: 1.3rem; color: var(--secondary); margin-bottom: 10px;">🩷 Wish + Would (Раздражение)</h3>
+                    <p style="font-size: 1.2rem;">3. I wish he <input type="text" class="word-input" id="wish3" placeholder="..."> (stop) lying.</p>
+                </div>
+                <div style="background: #eff6ff; padding: 20px; border-radius: 16px; border-left: 5px solid var(--primary);">
+                    <h3 style="font-size: 1.3rem; color: var(--primary); margin-bottom: 10px;">🔵 Extra: If only</h3>
+                    <p style="font-size: 1.2rem;">4. If only I <input type="text" class="word-input" id="wish4" placeholder="..."> (speak) French!</p>
+                </div>
+            </div>
+            <button class="btn" onclick="checkWishes()" style="margin-top: 25px;">✅ Проверить</button>
+            <div id="wish-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">🎭</span>Game 5: Wish or Regret?<span class="badge">Определи тип</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Определи значение предложения.</p>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.2rem; font-weight: 700;">1. I wish I were on holiday. (but I am not)</p>
+                <div class="quiz-option" onclick="checkWishType(this, true)"><span class="option-letter">A</span>Желание о настоящем — хотим, чтобы ситуация была другой</div>
+                <div class="quiz-option" onclick="checkWishType(this, false)"><span class="option-letter">B</span>Сожаление о прошлом</div>
+            </div>
+            <div id="wish-type-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- PREFIXES -->
+    <div id="prefixes" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🧩</span>Game 6: Prefix Power-Up<span class="badge">Заполни текст</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Используй правильные приставки!</p>
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1bc333c0e-5510-43e8-a448-07d3c4b2bf71.png" alt="Prefixes" class="theory-image" style="max-width: 450px;">
+            <p style="font-size: 1.15rem; color: #64748b; margin-bottom: 20px;"><strong>Приставки:</strong> re-, super-, multi-, over-, under-, semi-, pre-, co-</p>
+            <div style="background: #fff; padding: 25px; border-radius: 16px; border: 3px solid #e2e8f0; line-height: 2.2; font-size: 1.25rem;">
+                If you are <input type="text" class="word-input" id="p1" style="width: 140px;">weight, don't <input type="text" class="word-input" id="p2" style="width: 140px;">do it when you are eating. Buy fresh fruit and vegetables, buy <input type="text" class="word-input" id="p3" style="width: 140px;">grain bread, not white, and <input type="text" class="word-input" id="p4" style="width: 140px;">skimmed milk, not full cream and don't <input type="text" class="word-input" id="p5" style="width: 140px;">cook vegetables.
+            </div>
+            <button class="btn" onclick="checkPrefixes()" style="margin-top: 20px;">✅ Проверить</button>
+            <div id="prefix-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">🔤</span>Game 7: Prefix Match<span class="badge">Соедини пары</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Нажимай на приставку, потом на значение.</p>
+            <div class="match-grid" id="prefix-match-grid">
+                <div class="match-item" data-match="re" onclick="selectMatch(this)">re-</div>
+                <div class="match-item" data-match="again" onclick="selectMatch(this)">снова (= again)</div>
+                <div class="match-item" data-match="over" onclick="selectMatch(this)">over-</div>
+                <div class="match-item" data-match="toomuch" onclick="selectMatch(this)">слишком много (= too much)</div>
+                <div class="match-item" data-match="under" onclick="selectMatch(this)">under-</div>
+                <div class="match-item" data-match="toolittle" onclick="selectMatch(this)">слишком мало (= too little)</div>
+                <div class="match-item" data-match="pre" onclick="selectMatch(this)">pre-</div>
+                <div class="match-item" data-match="before" onclick="selectMatch(this)">до / заранее (= before)</div>
+            </div>
+            <div id="prefix-match-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- PHRASAL VERBS -->
+    <div id="phrasal" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🔄</span>Game 8: Phrasal Verb Puzzle<span class="badge">Заполни пропуски</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Изучи фразовые глаголы с GIVE, затем заполни пропуски.</p>
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/16a80dd6f-0637-4197-af8f-0ae7aa4c8adc.png" alt="Phrasal Verbs" class="theory-image" style="max-width: 450px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 12px; text-align: center;"><strong style="font-size: 1.3rem; color: var(--success);">give back</strong><br><span style="font-size: 1.1rem;">вернуть</span></div>
+                <div style="background: #fef3c7; padding: 15px; border-radius: 12px; text-align: center;"><strong style="font-size: 1.3rem; color: var(--warning);">give off</strong><br><span style="font-size: 1.1rem;">выделять (запах)</span></div>
+                <div style="background: #fce7f3; padding: 15px; border-radius: 12px; text-align: center;"><strong style="font-size: 1.3rem; color: var(--secondary);">give up</strong><br><span style="font-size: 1.1rem;">бросить</span></div>
+                <div style="background: #eff6ff; padding: 15px; border-radius: 12px; text-align: center;"><strong style="font-size: 1.3rem; color: var(--primary);">give away</strong><br><span style="font-size: 1.1rem;">раздавать бесплатно</span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="font-size: 1.25rem;">1. He <input type="text" class="word-input" id="phrasal1" style="width: 180px;"> all his books when he moved house.</div>
+                <div style="font-size: 1.25rem;">2. The eggs <input type="text" class="word-input" id="phrasal2" style="width: 180px;"> a terrible smell.</div>
+                <div style="font-size: 1.25rem;">3. She's decided to <input type="text" class="word-input" id="phrasal3" style="width: 180px;"> smoking!</div>
+                <div style="font-size: 1.25rem;">4. Did you <input type="text" class="word-input" id="phrasal4" style="width: 180px;"> that book to Diana?</div>
+            </div>
+            <button class="btn" onclick="checkPhrasals()" style="margin-top: 25px;">✅ Проверить</button>
+            <div id="phrasal-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">🎯</span>Game 9: Phrasal Verb Definitions<span class="badge">Выбери определение</span></div>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.3rem; font-weight: 700;">give up = ?</p>
+                <div class="quiz-option" onclick="checkPhrasalDef(this, true)"><span class="option-letter">A</span>stop doing something</div>
+                <div class="quiz-option" onclick="checkPhrasalDef(this, false)"><span class="option-letter">B</span>return something you borrowed</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.3rem; font-weight: 700;">give back = ?</p>
+                <div class="quiz-option" onclick="checkPhrasalDef(this, false)"><span class="option-letter">A</span>release a smell or light</div>
+                <div class="quiz-option" onclick="checkPhrasalDef(this, true)"><span class="option-letter">B</span>return something you borrowed</div>
+            </div>
+            <div id="phrasal-def-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- PREPOSITIONS -->
+    <div id="prepositions" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🔗</span>Game 10: Preposition Pathfinder<span class="badge">Заполни пропуски</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Заполни пропуски: <strong>from, in, with, against</strong></p>
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/1f8ab44d3-ce61-41c8-87bc-54c17f4c6ef2.png" alt="Prepositions" class="theory-image" style="max-width: 450px;">
+            <div style="display: flex; flex-direction: column; gap: 20px; font-size: 1.3rem;">
+                <div style="background: #f0fdf4; padding: 18px; border-radius: 14px;">1. Eating too much junk food can result <input type="text" class="word-input" id="prep1" style="width: 100px;"> health problems later in life.</div>
+                <div style="background: #fef3c7; padding: 18px; border-radius: 14px;">2. She often suffers <input type="text" class="word-input" id="prep2" style="width: 100px;"> bad headaches.</div>
+                <div style="background: #eff6ff; padding: 18px; border-radius: 14px;">3. He's in hospital recovering <input type="text" class="word-input" id="prep3" style="width: 100px;"> his operation.</div>
+                <div style="background: #fce7f3; padding: 18px; border-radius: 14px;">4. Mike finds it hard to cope <input type="text" class="word-input" id="prep4" style="width: 100px;"> pressure.</div>
+                <div style="background: #f3e8ff; padding: 18px; border-radius: 14px;">5. He advised me <input type="text" class="word-input" id="prep5" style="width: 100px;"> eating too much sugar.</div>
+            </div>
+            <button class="btn btn-success" onclick="checkPreps()" style="margin-top: 20px;">✅ Проверить</button>
+            <div id="prep-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- CONFUSED WORDS -->
+    <div id="confused" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🤔</span>Game 11: Word Confusion Battle<span class="badge">Выбери слово</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Выбери правильное слово в каждом предложении!</p>
+            <img src="https://image.qwenlm.ai/public_source/5fee41c8-d552-4ad6-b1e0-cb29c4b7cdf5/14d9ac9f8-9769-4dcf-8233-334bdb4331f6.png" alt="Confused Words" class="theory-image" style="max-width: 450px;">
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.25rem; font-weight: 700;">1. He had terrible stomach ______ after eating blackberries.</p>
+                <div class="quiz-option" onclick="checkConfused(this, 'c1', true)"><span class="option-letter">A</span>ache (ноющая боль)</div>
+                <div class="quiz-option" onclick="checkConfused(this, 'c1', false)"><span class="option-letter">B</span>burn (жжение)</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.25rem; font-weight: 700;">2. The doctor gave him a ______ for some indigestion tablets.</p>
+                <div class="quiz-option" onclick="checkConfused(this, 'c2', true)"><span class="option-letter">A</span>prescription (рецепт врача)</div>
+                <div class="quiz-option" onclick="checkConfused(this, 'c2', false)"><span class="option-letter">B</span>recipe (кулинарный рецепт)</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.25rem; font-weight: 700;">3. There's a terrible smell of ______ eggs!</p>
+                <div class="quiz-option" onclick="checkConfused(this, 'c3', true)"><span class="option-letter">A</span>rotten (гнилые, тухлые)</div>
+                <div class="quiz-option" onclick="checkConfused(this, 'c3', false)"><span class="option-letter">B</span>sour (кислые)</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.25rem; font-weight: 700;">4. He was ______ for minor injuries.</p>
+                <div class="quiz-option" onclick="checkConfused(this, 'c4', true)"><span class="option-letter">A</span>treated (лечили — процесс)</div>
+                <div class="quiz-option" onclick="checkConfused(this, 'c4', false)"><span class="option-letter">B</span>cured (вылечили — результат)</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p style="font-size: 1.25rem; font-weight: 700;">5. Having a milky drink before bedtime can help ______ insomnia.</p>
+                <div class="quiz-option" onclick="checkConfused(this, 'c5', true)"><span class="option-letter">A</span>cure (вылечить болезнь)</div>
+                <div class="quiz-option" onclick="checkConfused(this, 'c5', false)"><span class="option-letter">B</span>heal (заживить рану)</div>
+            </div>
+            <div id="confused-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- GAMES -->
+    <div id="games" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">🎮</span>Game 12: Memory Card Game<span class="badge">Найди пары</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Найди пары: приставка + значение. Нажимай на карточки!</p>
+            <div class="flip-grid" id="memory-grid"></div>
+            <div id="memory-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">🧩</span>Game 13: Word Scramble<span class="badge">Составь слово</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Буквы перемешаны! Нажимай на буквы в правильном порядке.</p>
+            <div style="margin-bottom: 30px;">
+                <p style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;">🔤 Задание 1: Приставка = "снова" (= again)</p>
+                <div class="scramble-answer" id="scramble-answer-1"></div>
+                <div class="scramble-words" id="scramble-words-1">
+                    <div class="scramble-word" onclick="addScramble(this, 1)">r</div>
+                    <div class="scramble-word" onclick="addScramble(this, 1)">e</div>
+                </div>
+                <button class="btn btn-success" onclick="checkScramble(1)">✅</button>
+                <button class="btn btn-warning" onclick="resetScramble(1)" style="margin-left: 8px;">🔄</button>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <p style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;">🔤 Задание 2: Приставка = "слишком много" (= too much)</p>
+                <div class="scramble-answer" id="scramble-answer-2"></div>
+                <div class="scramble-words" id="scramble-words-2">
+                    <div class="scramble-word" onclick="addScramble(this, 2)">o</div>
+                    <div class="scramble-word" onclick="addScramble(this, 2)">v</div>
+                    <div class="scramble-word" onclick="addScramble(this, 2)">e</div>
+                    <div class="scramble-word" onclick="addScramble(this, 2)">r</div>
+                </div>
+                <button class="btn btn-success" onclick="checkScramble(2)">✅</button>
+                <button class="btn btn-warning" onclick="resetScramble(2)" style="margin-left: 8px;">🔄</button>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <p style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;">🔤 Задание 3: Приставка = "много" (= many)</p>
+                <div class="scramble-answer" id="scramble-answer-3"></div>
+                <div class="scramble-words" id="scramble-words-3">
+                    <div class="scramble-word" onclick="addScramble(this, 3)">m</div>
+                    <div class="scramble-word" onclick="addScramble(this, 3)">u</div>
+                    <div class="scramble-word" onclick="addScramble(this, 3)">l</div>
+                    <div class="scramble-word" onclick="addScramble(this, 3)">t</div>
+                    <div class="scramble-word" onclick="addScramble(this, 3)">i</div>
+                </div>
+                <button class="btn btn-success" onclick="checkScramble(3)">✅</button>
+                <button class="btn btn-warning" onclick="resetScramble(3)" style="margin-left: 8px;">🔄</button>
+            </div>
+            <div id="scramble-feedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="emoji">⚡</span>Game 14: Quick Fire Quiz<span class="badge">Быстрый тест</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Ответь на вопросы как можно быстрее!</p>
+            <div id="quiz-container">
+                <div id="quiz-question" style="font-size: 1.4rem; font-weight: 700; margin-bottom: 15px;"></div>
+                <div id="quiz-options"></div>
+                <div style="margin-top: 15px; font-size: 1.1rem; color: #64748b;">Вопрос <span id="quiz-current">1</span> из <span id="quiz-total">8</span></div>
+                <div class="progress-container"><div class="progress-bar" id="quiz-progress"></div></div>
+            </div>
+            <div id="quiz-result" class="feedback" style="text-align: center; font-size: 1.5rem;"></div>
+            <button class="btn" onclick="startQuiz()" style="margin-top: 15px;">🚀 Начать тест</button>
+        </div>
+    </div>
+
+    <!-- VPR -->
+    <div id="vpr" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">📝</span>VPR Exam Simulator<span class="badge">Exam Style</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Преобразуй второе предложение так, чтобы оно означало то же, что и первое. Используй 2-5 слов, включая ключевое слово.</p>
+            <table class="vpr-table">
+                <thead><tr><th style="width: 45%;">Первое предложение</th><th style="width: 40%;">Твой ответ</th><th style="width: 15%;">Ключевое слово</th></tr></thead>
+                <tbody>
+                    <tr><td>1. We won't get a table if we don't book early.</td><td><input type="text" class="vpr-input" id="vpr1" placeholder="We won't get a table ..."></td><td><strong>unless</strong></td></tr>
+                    <tr><td>2. I think you should order the lamb.</td><td><input type="text" class="vpr-input" id="vpr2" placeholder="If ..."></td><td><strong>were</strong></td></tr>
+                    <tr><td>3. The meat was overcooked, so it didn't taste very nice.</td><td><input type="text" class="vpr-input" id="vpr3" placeholder="The meat ..."></td><td><strong>better</strong></td></tr>
+                    <tr><td>4. We didn't enjoy our dinner because the restaurant was very busy.</td><td><input type="text" class="vpr-input" id="vpr4" placeholder="If the restaurant ..."></td><td><strong>crowded</strong></td></tr>
+                </tbody>
+            </table>
+            <button class="btn" onclick="checkVPR()" style="margin-top: 25px;">✅ Проверить ВПР</button>
+            <div id="vpr-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- HOMEWORK -->
+    <div id="homework" class="section">
+        <div class="card">
+            <div class="card-title"><span class="emoji">📋</span>Домашнее задание<span class="badge">3 уровня</span></div>
+            <p style="font-size: 1.2rem; margin-bottom: 25px;">Выбери свой уровень сложности.</p>
+            <div class="homework-level lvl-easy">
+                <h3 style="font-size: 1.5rem;">🟢 Easy Level: Basic Practice</h3>
+                <p style="font-size: 1.15rem;">Заполни пропуски правильным типом Conditionals или Wish.</p>
+                <button class="toggle-btn" onclick="toggleHW('hw-easy')">👁️ Показать/скрыть ответы</button>
+                <div id="hw-easy" class="homework-content">
+                    <ol style="font-size: 1.2rem; line-height: 2.2;">
+                        <li>If you <strong>heat</strong> water, it <strong>boils</strong>. (Type 0)</li>
+                        <li>If I <strong>were</strong> you, I <strong>would study</strong> harder. (Type 2)</li>
+                        <li>If it <strong>rains</strong> tomorrow, we <strong>will stay</strong> home. (Type 1)</li>
+                        <li>I wish I <strong>had</strong> a bike. (Present)</li>
+                        <li>If only I <strong>had known</strong> the answer! (Past)</li>
+                        <li>I wish he <strong>would stop</strong> talking. (Would)</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="homework-level lvl-med">
+                <h3 style="font-size: 1.5rem;">🔵 Medium Level: Word Formation</h3>
+                <p style="font-size: 1.15rem;">Добавь правильную приставку к корню слова.</p>
+                <button class="toggle-btn" onclick="toggleHW('hw-med')">👁️ Показать/скрыть ответы</button>
+                <div id="hw-med" class="homework-content">
+                    <ol style="font-size: 1.2rem; line-height: 2.2;">
+                        <li>(under) I think you <strong>underestimate</strong> the problem.</li>
+                        <li>(pre) Please <strong>preheat</strong> the oven to 180°C.</li>
+                        <li>(re) Can you <strong>rewrite</strong> this essay?</li>
+                        <li>(multi) This is a <strong>multinational</strong> company.</li>
+                        <li>(over) Don't <strong>overreact</strong>!</li>
+                        <li>(semi) We live in a <strong>semi-detached</strong> house.</li>
+                        <li>(co) We need to <strong>co-operate</strong> on this project.</li>
+                        <li>(super) Batman is my favourite <strong>superhero</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="homework-level lvl-hard">
+                <h3 style="font-size: 1.5rem;">🔴 Hard Level: VPR Transformations</h3>
+                <p style="font-size: 1.15rem;">Преобразуй предложения, используя ключевое слово. 2-5 слов.</p>
+                <button class="toggle-btn" onclick="toggleHW('hw-hard')">👁️ Показать/скрыть ответы</button>
+                <div id="hw-hard" class="homework-content">
+                    <ol style="font-size: 1.2rem; line-height: 2.5;">
+                        <li>People say he is rich. <strong>(SAID)</strong> → He <strong>is said to be</strong> rich.</li>
+                        <li>I'm sorry I didn't go to the party. <strong>(WISH)</strong> → I <strong>wish I had gone</strong> to the party.</li>
+                        <li>The film was too boring to watch. <strong>(ENOUGH)</strong> → The film <strong>wasn't interesting enough</strong> to watch.</li>
+                        <li>"You should see a doctor," she said. <strong>(ADVISED)</strong> → She <strong>advised me to see</strong> a doctor.</li>
+                        <li>I regret not studying harder. <strong>(ONLY)</strong> → If <strong>only I had studied</strong> harder.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let totalScore = 0;
+    function addScore(points) {
+        totalScore += points;
+        document.getElementById('totalScore').textContent = totalScore;
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showFeedback(elementId, isCorrect, message) {
+        const el = document.getElementById(elementId);
+        el.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+        el.innerHTML = (isCorrect ? '✅ Отлично! ' : '❌ Не совсем. ') + message;
+        if(isCorrect) { addScore(10); launchConfetti(); }
+    }
+
+    function allowDrop(ev) { ev.preventDefault(); ev.currentTarget.classList.add('drag-over'); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+    document.addEventListener('dragend', function() {
+        document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+    });
+    function drop(ev) {
+        ev.preventDefault();
+        ev.currentTarget.classList.remove('drag-over');
+        var data = ev.dataTransfer.getData("text");
+        var draggedElement = document.getElementById(data);
+        if (ev.currentTarget.classList.contains('drop-zone')) {
+            ev.currentTarget.appendChild(draggedElement);
+        }
+    }
+
+    function checkConditionalDrag() {
+        let score = 0;
+        document.querySelectorAll('.drop-zone[data-answer]').forEach(zone => {
+            zone.querySelectorAll('.draggable').forEach(item => {
+                if (item.dataset.id === zone.dataset.answer) { score++; item.style.background = '#dcfce7'; item.style.borderColor = '#16a34a'; }
+                else { item.style.background = '#fee2e2'; item.style.borderColor = '#dc2626'; }
+            });
+        });
+        showFeedback('conditional-dd-feedback', score >= 5, `Правильно: ${score} из ${document.querySelectorAll('.draggable').length}`);
+    }
+
+    let adviceScores = {q1: false, q2: false};
+    function checkAdviceQ(el, qId, isCorrect) {
+        el.parentElement.querySelectorAll('.quiz-option').forEach(opt => { opt.style.background = '#f8fafc'; opt.style.borderColor = '#e2e8f0'; });
+        el.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        el.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+        adviceScores[qId] = isCorrect;
+        if (Object.values(adviceScores).every(v => v)) showFeedback('advice-feedback', true, 'Все советы правильные!');
+    }
+
+    let sentenceWords = [];
+    function addWord(el) {
+        sentenceWords.push(el.textContent.trim());
+        el.classList.add('used');
+        document.getElementById('sentence-target').innerHTML = sentenceWords.map(w => `<span class="word-chip" style="cursor:default; background: var(--primary); color: white;">${w}</span>`).join('');
+    }
+    function resetSentence() {
+        sentenceWords = [];
+        document.getElementById('sentence-target').innerHTML = '';
+        document.querySelectorAll('#sentence-target + div .word-chip').forEach(c => c.classList.remove('used'));
+    }
+    function checkSentence(type) {
+        const correct = 'If you heat water , it will boil .';
+        showFeedback('sentence1-feedback', sentenceWords.join(' ') === correct, sentenceWords.join(' ') === correct ? 'Идеально!' : 'Попробуй ещё раз.');
+    }
+
+    function checkWishes() {
+        let score = 0;
+        if(document.getElementById('wish1').value.toLowerCase().trim() === 'had') score++;
+        if(document.getElementById('wish2').value.toLowerCase().trim() === 'had been') score++;
+        if(document.getElementById('wish3').value.toLowerCase().trim() === 'would stop') score++;
+        if(['could speak','spoke'].includes(document.getElementById('wish4').value.toLowerCase().trim())) score++;
+        showFeedback('wish-feedback', score === 4, `Счёт: ${score}/4.`);
+    }
+
+    function checkWishType(el, isCorrect) {
+        el.parentElement.querySelectorAll('.quiz-option').forEach(opt => { opt.style.background = '#f8fafc'; opt.style.borderColor = '#e2e8f0'; });
+        el.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        el.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+        showFeedback('wish-type-feedback', isCorrect, '');
+    }
+
+    function checkPrefixes() {
+        let score = 0;
+        if(document.getElementById('p1').value.toLowerCase().trim() === 'over') score++;
+        if(document.getElementById('p2').value.toLowerCase().trim() === 're') score++;
+        if(document.getElementById('p3').value.toLowerCase().trim() === 'multi') score++;
+        if(document.getElementById('p4').value.toLowerCase().trim() === 'semi') score++;
+        if(document.getElementById('p5').value.toLowerCase().trim() === 'over') score++;
+        showFeedback('prefix-feedback', score === 5, `Счёт: ${score}/5.`);
+    }
+
+    let selectedMatch = null, matchedPairs = 0;
+    function selectMatch(el) {
+        if (el.classList.contains('matched')) return;
+        if (!selectedMatch) { selectedMatch = el; el.classList.add('selected'); }
+        else {
+            const first = selectedMatch, second = el;
+            if (first === second) { first.classList.remove('selected'); selectedMatch = null; return; }
+            const matchMap = {'re':'again','over':'toomuch','under':'toolittle','pre':'before','again':'re','toomuch':'over','toolittle':'under','before':'pre'};
+            if (matchMap[first.dataset.match] === second.dataset.match) {
+                first.classList.remove('selected'); first.classList.add('matched'); second.classList.add('matched'); matchedPairs++; addScore(5);
+                if (matchedPairs === 4) showFeedback('prefix-match-feedback', true, 'Все пары найдены! 🎉');
+            } else {
+                first.classList.add('wrong-match'); second.classList.add('wrong-match');
+                setTimeout(() => { first.classList.remove('selected','wrong-match'); second.classList.remove('wrong-match'); }, 800);
+            }
+            selectedMatch = null;
+        }
+    }
+
+    function checkPhrasals() {
+        let score = 0;
+        if(['gave back','give back'].includes(document.getElementById('phrasal1').value.toLowerCase().trim())) score++;
+        if(['give off','gave off'].includes(document.getElementById('phrasal2').value.toLowerCase().trim())) score++;
+        if(document.getElementById('phrasal3').value.toLowerCase().trim() === 'give up') score++;
+        if(document.getElementById('phrasal4').value.toLowerCase().trim() === 'give away') score++;
+        showFeedback('phrasal-feedback', score === 4, `Счёт: ${score}/4.`);
+    }
+
+    function checkPhrasalDef(el, isCorrect) {
+        el.parentElement.querySelectorAll('.quiz-option').forEach(opt => { opt.style.background = '#f8fafc'; opt.style.borderColor = '#e2e8f0'; });
+        el.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        el.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+        showFeedback('phrasal-def-feedback', isCorrect, '');
+    }
+
+    function checkPreps() {
+        let score = 0;
+        if(document.getElementById('prep1').value.toLowerCase().trim() === 'in') score++;
+        if(document.getElementById('prep2').value.toLowerCase().trim() === 'from') score++;
+        if(document.getElementById('prep3').value.toLowerCase().trim() === 'from') score++;
+        if(document.getElementById('prep4').value.toLowerCase().trim() === 'with') score++;
+        if(document.getElementById('prep5').value.toLowerCase().trim() === 'against') score++;
+        showFeedback('prep-feedback', score === 5, `Счёт: ${score}/5.`);
+    }
+
+    let confusedScores = {};
+    function checkConfused(el, qId, isCorrect) {
+        el.parentElement.querySelectorAll('.quiz-option').forEach(opt => { opt.style.background = '#f8fafc'; opt.style.borderColor = '#e2e8f0'; });
+        el.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+        el.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+        confusedScores[qId] = isCorrect;
+        if (Object.values(confusedScores).length === 5 && Object.values(confusedScores).every(v => v))
+            showFeedback('confused-feedback', true, 'Все слова правильные! 🎉');
+    }
+
+    const memoryPairs = [
+        {text: 're-', match: 'again'}, {text: 'снова', match: 'again'},
+        {text: 'over-', match: 'too much'}, {text: 'слишком много', match: 'too much'},
+        {text: 'under-', match: 'too little'}, {text: 'слишком мало', match: 'too little'},
+        {text: 'pre-', match: 'before'}, {text: 'до / заранее', match: 'before'},
+    ];
+    let flippedCards = [], matchedCards = 0, canFlip = true;
+
+    function initMemoryGame() {
+        const grid = document.getElementById('memory-grid');
+        grid.innerHTML = '';
+        const shuffled = [...memoryPairs].sort(() => Math.random() - 0.5);
+        shuffled.forEach((pair) => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.dataset.match = pair.match;
+            card.innerHTML = `<div class="flip-card-inner"><div class="flip-card-front">❓</div><div class="flip-card-back">${pair.text}</div></div>`;
+            card.addEventListener('click', () => flipCard(card));
+            grid.appendChild(card);
+        });
+        matchedCards = 0; flippedCards = []; canFlip = true;
+    }
+
+    function flipCard(card) {
+        if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+        card.classList.add('flipped');
+        flippedCards.push(card);
+        if (flippedCards.length === 2) {
+            canFlip = false;
+            const [first, second] = flippedCards;
+            if (first.dataset.match === second.dataset.match) {
+                first.classList.add('matched'); second.classList.add('matched');
+                matchedCards++; addScore(5); flippedCards = []; canFlip = true;
+                if (matchedCards === memoryPairs.length / 2) showFeedback('memory-feedback', true, 'Все пары найдены! ');
+            } else {
+                setTimeout(() => { first.classList.remove('flipped'); second.classList.remove('flipped'); flippedCards = []; canFlip = true; }, 1000);
+            }
+        }
+    }
+
+    let scrambleAnswers = {1: [], 2: [], 3: []};
+    const correctScramble = {1: 're', 2: 'over', 3: 'multi'};
+    function addScramble(el, num) {
+        scrambleAnswers[num].push(el.textContent);
+        el.classList.add('selected'); el.style.pointerEvents = 'none';
+        const answerDiv = document.getElementById(`scramble-answer-${num}`);
+        const tag = document.createElement('span');
+        tag.className = 'word-tag'; tag.textContent = el.textContent;
+        tag.onclick = function() { el.classList.remove('selected'); el.style.pointerEvents = 'auto'; scrambleAnswers[num] = scrambleAnswers[num].filter(l => l !== el.textContent); tag.remove(); };
+        answerDiv.appendChild(tag);
+    }
+    function resetScramble(num) {
+        scrambleAnswers[num] = [];
+        document.getElementById(`scramble-answer-${num}`).innerHTML = '';
+        document.getElementById(`scramble-words-${num}`).querySelectorAll('.scramble-word').forEach(w => { w.classList.remove('selected'); w.style.pointerEvents = 'auto'; });
+    }
+    function checkScramble(num) {
+        showFeedback('scramble-feedback', scrambleAnswers[num].join('') === correctScramble[num],
+            scrambleAnswers[num].join('') === correctScramble[num] ? `Правильно! ${correctScramble[num]}` : `Ответ: ${correctScramble[num]}`);
+    }
+
+    const quizQuestions = [
+        {q: "If + Present Simple, will + V1 — это какой тип?", options: ["Type 1", "Type 2", "Type 3"], correct: 0},
+        {q: "I wish I ____ rich. (быть)", options: ["was", "were", "am"], correct: 1},
+        {q: "Приставка 'over-' означает:", options: ["снова", "слишком много", "до"], correct: 1},
+        {q: "give up = ?", options: ["вернуть", "бросить", "раздавать"], correct: 1},
+        {q: "suffer ____ headaches", options: ["in", "from", "with"], correct: 1},
+        {q: "prescription — это:", options: ["кулинарный рецепт", "рецепт врача", "инструкция"], correct: 1},
+        {q: "If she hadn't worked late, she ____ dinner.", options: ["would cook", "would have cooked", "will cook"], correct: 1},
+        {q: "I wish he ____ stop lying.", options: ["will", "would", "could"], correct: 1},
+    ];
+    let currentQuizQ = 0, quizScore = 0;
+    function startQuiz() {
+        currentQuizQ = 0; quizScore = 0;
+        document.getElementById('quiz-result').className = 'feedback';
+        document.getElementById('quiz-result').style.display = 'none';
+        showQuizQuestion();
+    }
+    function showQuizQuestion() {
+        if (currentQuizQ >= quizQuestions.length) {
+            const result = document.getElementById('quiz-result');
+            result.className = 'feedback show correct';
+            result.innerHTML = `🎉 Тест завершён! Счёт: ${quizScore}/${quizQuestions.length}`;
+            if (quizScore === quizQuestions.length) launchConfetti();
+            return;
+        }
+        const q = quizQuestions[currentQuizQ];
+        document.getElementById('quiz-question').textContent = q.q;
+        document.getElementById('quiz-current').textContent = currentQuizQ + 1;
+        document.getElementById('quiz-progress').style.width = ((currentQuizQ / quizQuestions.length) * 100) + '%';
+        const optionsDiv = document.getElementById('quiz-options');
+        optionsDiv.innerHTML = '';
+        q.options.forEach((opt, i) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-option';
+            div.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + i)}</span> ${opt}`;
+            div.onclick = () => {
+                div.style.background = i === q.correct ? '#dcfce7' : '#fee2e2';
+                div.style.borderColor = i === q.correct ? '#16a34a' : '#dc2626';
+                if (i === q.correct) quizScore++;
+                setTimeout(() => { currentQuizQ++; showQuizQuestion(); }, 800);
+            };
+            optionsDiv.appendChild(div);
+        });
+    }
+
+    function checkVPR() {
+        let score = 0;
+        if (document.getElementById('vpr1').value.toLowerCase().trim().includes('unless') && document.getElementById('vpr1').value.toLowerCase().trim().includes('book')) score++;
+        if (document.getElementById('vpr2').value.toLowerCase().trim().includes('were') && document.getElementById('vpr2').value.toLowerCase().trim().includes('you')) score++;
+        if (document.getElementById('vpr3').value.toLowerCase().trim().includes('would') && document.getElementById('vpr3').value.toLowerCase().trim().includes('better')) score++;
+        if (document.getElementById('vpr4').value.toLowerCase().trim().includes('hadn') && document.getElementById('vpr4').value.toLowerCase().trim().includes('crowded')) score++;
+        showFeedback('vpr-feedback', score === 4, `Счёт: ${score}/4.`);
+    }
+
+    function toggleHW(id) {
+        document.getElementById(id).classList.toggle('show');
+    }
+
+    function launchConfetti() {
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const particles = [];
+        const colors = ['#fa709a','#fee140','#43e97b','#4facfe','#a18cd1','#fbc2eb'];
+        for(let i = 0; i < 150; i++) {
+            particles.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height-canvas.height, color: colors[Math.floor(Math.random()*colors.length)], size: Math.random()*12+4, speed: Math.random()*6+2, rotation: Math.random()*360, rotSpeed: Math.random()*10-5});
+        }
+        let frame = 0;
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            let active = false;
+            particles.forEach(p => {
+                p.y += p.speed; p.rotation += p.rotSpeed; p.x += Math.sin(frame*0.02+p.rotation)*2;
+                ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rotation*Math.PI/180);
+                ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore();
+                if(p.y < canvas.height+50) active = true;
+            });
+            frame++;
+            if(active) requestAnimationFrame(animate);
+            else ctx.clearRect(0,0,canvas.width,canvas.height);
+        }
+        animate();
+    }
+
+    window.addEventListener('load', () => { initMemoryGame(); startQuiz(); });
+</script>
+
+</body>
+</html>
+
